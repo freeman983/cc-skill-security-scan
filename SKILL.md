@@ -116,7 +116,7 @@ python scripts/scan.py /path/to/project --format md > report.md
 
 ### With custom model
 ```bash
-python scripts/scan.py /path/to/project --model claude-3-opus-20250219 --format md
+python scripts/scan.py /path/to/project --model claude-sonnet-4-6 --format md
 ```
 
 ### Save to file

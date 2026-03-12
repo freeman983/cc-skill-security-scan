@@ -1,14 +1,32 @@
-# Code Security Scan
+# Code Security Scan — Claude Code Skill
 
-Comprehensive security scanning for projects. Identifies vulnerabilities through static analysis (SAST), dependency checking (SCA), and AI-powered authorization analysis.
+A [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill for comprehensive security scanning. Combines static analysis (SAST), dependency checking (SCA), and AI-powered authorization analysis to find vulnerabilities in your codebase.
+
+## Install as Claude Code Skill
+
+```bash
+# Add to your Claude Code installation
+claude skill add --from https://github.com/freeman983/cc-skill-security-scan
+```
+
+Or manually copy the `SKILL.md` and `scripts/` directory into your Claude Code skills folder:
+
+```
+~/.claude/skills/code-security-scan/
+├── SKILL.md
+├── scripts/
+│   └── scan.py
+└── references/
+    └── api_reference.md
+```
 
 ## Features
 
-- **SAST (Static Application Security Testing)** - Semgrep-based vulnerability detection
-- **SCA (Software Composition Analysis)** - Dependency vulnerability scanning
-- **AI-Powered Authorization Analysis** - Claude-based detection of authorization bypass, IDOR, RBAC flaws, and access control issues
-- **Multiple Output Formats** - JSON and Markdown reports
-- **Multi-Language Support** - Python, JavaScript, Java, Go, Ruby, PHP, C#, and more
+- **SAST** — Semgrep-based vulnerability detection (OWASP Top 10, security-audit)
+- **SCA** — Dependency vulnerability scanning (pip-audit, npm audit)
+- **AI Authorization Analysis** — Claude-powered detection of authorization bypass, IDOR, RBAC flaws, privilege escalation
+- **Multi-Language** — Python, JavaScript, TypeScript, Java, Go, Ruby, PHP, C#
+- **Dual Output** — JSON (for CI/CD) and Markdown (for humans)
 
 ## Quick Start
 
@@ -17,13 +35,16 @@ Comprehensive security scanning for projects. Identifies vulnerabilities through
 pip install semgrep pip-audit anthropic
 
 # Set API key
-export ANTHROPIC_API_KEY="your-anthropic-api-key"
+export ANTHROPIC_API_KEY="your-key"
 
-# Scan a project
+# Scan a project (JSON)
 python scripts/scan.py /path/to/project
 
-# Generate Markdown report
+# Markdown report
 python scripts/scan.py /path/to/project --format md > report.md
+
+# Custom model
+python scripts/scan.py /path/to/project --model claude-sonnet-4-6 --format md
 ```
 
 ## What It Detects
@@ -34,99 +55,49 @@ python scripts/scan.py /path/to/project --format md > report.md
 - OWASP Top 10 issues
 
 ### Dependency Vulnerabilities
-- Known CVEs in Python and Node.js dependencies
+- Known CVEs in Python (pip-audit) and Node.js (npm audit) dependencies
 - Severity levels and remediation guidance
 
-### Authorization Issues
+### Authorization Issues (AI-Powered)
 - Authorization bypass and privilege escalation
 - Insecure Direct Object References (IDOR)
 - Role-based access control (RBAC) flaws
 - Unprotected API endpoints
-- Data exposure through improper access
+- Data exposure through improper access controls
 - Session/token handling vulnerabilities
-
-## Usage
-
-### Basic Scan (JSON Output)
-```bash
-python scripts/scan.py /path/to/project
-```
-
-### Markdown Report
-```bash
-python scripts/scan.py /path/to/project --format md > report.md
-```
-
-### Custom Model
-```bash
-python scripts/scan.py /path/to/project --model claude-3-opus-20250219 --format md
-```
-
-## Output
-
-### JSON Report
-Structured findings with:
-- Type, file, line number, severity
-- Description and recommendations
-- CVE information for dependencies
-- Code snippets for context
-
-### Markdown Report
-Human-readable report with:
-- Executive summary
-- Findings grouped by severity
-- Detailed information per finding
-- Actionable recommendations
 
 ## Severity Levels
 
-- **critical** - Immediate risk (RCE, SQL injection, authorization bypass)
-- **high** - Significant vulnerability (XSS, CSRF, IDOR, privilege escalation)
-- **medium** - Potential issue (debug enabled, weak access controls)
-- **low** - Code quality or best practice
+| Level | Meaning | Action |
+|-------|---------|--------|
+| critical | RCE, SQL injection, auth bypass | Fix before deploy |
+| high | XSS, CSRF, IDOR, privilege escalation | Fix this sprint |
+| medium | Debug enabled, weak access controls | Plan for next sprint |
+| low | Code quality, best practice | Track for improvement |
 
 ## Requirements
 
 - Python 3.8+
-- Semgrep
-- pip-audit
-- npm-audit (for Node.js projects)
-- Anthropic API key
-
-## Installation
-
-```bash
-# SAST scanning
-pip install semgrep
-
-# Dependency scanning
-pip install pip-audit
-npm install -g npm-audit
-
-# AI analysis
-pip install anthropic
-```
+- [Semgrep](https://semgrep.dev/) — `pip install semgrep`
+- [pip-audit](https://pypi.org/project/pip-audit/) — `pip install pip-audit`
+- [Anthropic SDK](https://pypi.org/project/anthropic/) — `pip install anthropic`
+- npm (for Node.js dependency scanning)
 
 ## Documentation
 
-See [API Reference](references/api_reference.md) for:
-- Complete JSON schema
-- Authorization vulnerability types
-- Supported languages and tools
-- Integration patterns
-- Performance considerations
+See [API Reference](references/api_reference.md) for complete JSON schema, vulnerability types, integration patterns, and performance notes.
 
 ## Performance
 
-- SAST scan: 1-5 minutes
-- Dependency scan: 30 seconds - 2 minutes
-- AI analysis: 2-5 minutes
-- Total: 3-12 minutes for complete scan
+- SAST scan: 1–5 min
+- Dependency scan: 30s–2 min
+- AI analysis: 2–5 min
+- Total: 3–12 min for a complete scan
 
 ## License
 
-MIT License - Free for commercial use
+MIT — free for commercial use.
 
 ## Contributing
 
-Contributions welcome! Please feel free to submit issues and pull requests.
+Issues and PRs welcome.

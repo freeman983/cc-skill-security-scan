@@ -14,7 +14,7 @@ from typing import Dict, List, Any
 import re
 
 class SecurityScanner:
-    def __init__(self, project_path: str, model: str = "claude-3-5-sonnet-20241022"):
+    def __init__(self, project_path: str, model: str = "claude-sonnet-4-6"):
         self.project_path = Path(project_path).resolve()
         self.model = model
         self.results = {
@@ -342,7 +342,7 @@ if __name__ == "__main__":
     
     project_path = sys.argv[1]
     output_format = "json"
-    model = "claude-3-5-sonnet-20241022"
+    model = "claude-sonnet-4-6"
     
     if "--format" in sys.argv:
         idx = sys.argv.index("--format")
